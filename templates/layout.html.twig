@@ -1,0 +1,10 @@
+{% extends "@SurvosTabler/layout/base.html.twig" %}
+
+{% block content %}
+    {% if block('body') is defined %}
+        {{ block('body') }}
+    {% endif %}
+{% endblock %}
+
+{% set appShortName = 'ciine' %}
+{% block logo_mini %}<b>ci</b>ine{% endblock %}

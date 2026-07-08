@@ -1,0 +1,9 @@
+survos_tabler:
+    routes:
+        home: app_homepage
+    app:
+        code: ciine
+        abbr: <b>ci</b>ine
+    options:
+        theme: tabler
+        layout: horizontal

@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ciine — Survos asciinema casts{% endblock %}
+
+{% block body %}
+    <h1>ciine</h1>
+    <p>Survos terminal casts. Upload with <code>ciine:upload</code> or <code>POST /api/asciicasts</code>.</p>
+
+    {% if casts is empty %}
+        <p>No casts yet.</p>
+    {% else %}
+        <ul>
+            {% for cast in casts %}
+                <li>
+                    <a href="{{ path('bundle_player', {cineCode: cast.code}) }}">{{ cast.code }}</a>
+                    {% if cast.title %} — {{ cast.title }}{% endif %}
+                    <small>({{ cast.lineCount }} lines)</small>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

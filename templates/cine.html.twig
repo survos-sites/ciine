@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Playing {{ castCode }}{% endblock %}
+
+{% block body %}
+    <h1>{{ castCode }}</h1>
+    <p>
+        <a href="{{ path('app_cine', {cineCode: castCode}) }}" target="_blank">raw cast</a>
+        &middot;
+        <a href="{{ path('ciine_data', {cineCode: castCode, _format: 'json'}) }}" target="_blank">json</a>
+    </p>
+
+    {% set _sc = 'player' %}
+    <div {{ stimulus_controller(_sc, { url: path('ciine_data', {cineCode: castCode, _format: 'cast'}) }) }}>
+        <div {{ stimulus_target(_sc, 'player') }}></div>
+    </div>
+{% endblock %}
