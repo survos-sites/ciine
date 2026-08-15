@@ -7,3 +7,5 @@ survos_tabler:
     options:
         theme: tabler
         layout: horizontal
+    favicon:
+        text: CI
