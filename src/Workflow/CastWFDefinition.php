@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Workflow;
 
 use App\Entity\Cast;
-use Survos\StateBundle\Attribute\Place;
-use Survos\StateBundle\Attribute\Transition;
-use Survos\StateBundle\Attribute\Workflow;
+use Survos\WorkflowExtrasBundle\Attribute\AsWorkflow;
+use Survos\WorkflowExtrasBundle\Attribute\Place;
+use Survos\WorkflowExtrasBundle\Attribute\Transition;
 
 /**
  * ciine.survos.com cast-processing pipeline.
@@ -18,7 +18,7 @@ use Survos\StateBundle\Attribute\Workflow;
  * enrich/build-skill steps are opinionated AI concerns of this hub. Its subject
  * is the bundle's Cast entity, driven via Cast::$marking.
  */
-#[Workflow(type: 'state_machine', supports: [Cast::class], name: self::WORKFLOW_NAME)]
+#[AsWorkflow(name: self::WORKFLOW_NAME, supports: [Cast::class], description: 'ciine.survos.com cast-processing pipeline')]
 class CastWFDefinition
 {
     public const WORKFLOW_NAME = 'CastWorkflow';

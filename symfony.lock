@@ -35,6 +35,9 @@
             "migrations/.gitignore"
         ]
     },
+    "jwage/phpamqplib-messenger": {
+        "version": "dev-main"
+    },
     "knplabs/knp-menu-bundle": {
         "version": "v3.7.0"
     },
@@ -71,17 +74,29 @@
     "survos/ciine-bundle": {
         "version": "dev-main"
     },
+    "survos/fetch-bundle": {
+        "version": "2.41.9"
+    },
     "survos/field-bundle": {
         "version": "2.10.19"
+    },
+    "survos/jsonl-bundle": {
+        "version": "2.43.20"
     },
     "survos/kit-bundle": {
         "version": "2.12.9"
     },
-    "survos/state-bundle": {
-        "version": "2.11.4"
+    "survos/menu-bundle": {
+        "version": "2.42.23"
     },
     "survos/tabler-bundle": {
         "version": "dev-main"
+    },
+    "survos/workflow-extras-bundle": {
+        "version": "2.45.5"
+    },
+    "survos/workflow-messenger-bundle": {
+        "version": "2.43.23"
     },
     "symfony/asset-mapper": {
         "version": "8.1",
@@ -165,6 +180,18 @@
             "src/Controller/.gitignore",
             "src/Kernel.php",
             ".editorconfig"
+        ]
+    },
+    "symfony/lock": {
+        "version": "8.1",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "5.2",
+            "ref": "8e937ff2b4735d110af1770f242c1107fdab4c8e"
+        },
+        "files": [
+            "config/packages/lock.yaml"
         ]
     },
     "symfony/mailer": {
@@ -260,6 +287,18 @@
         "files": [
             "config/packages/security.yaml",
             "config/routes/security.yaml"
+        ]
+    },
+    "symfony/security-csrf": {
+        "version": "8.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "8.2",
+            "ref": "939ab3e95126f02c1d7a481abf72c40f810ea1cb"
+        },
+        "files": [
+            "config/packages/csrf_protection.yaml"
         ]
     },
     "symfony/stimulus-bundle": {

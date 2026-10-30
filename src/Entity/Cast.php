@@ -5,11 +5,8 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repository\CastRepository;
-use App\Workflow\CastWFDefinition;
 use Doctrine\ORM\Mapping as ORM;
 use Survos\CiineBundle\Entity\CastBase;
-use Survos\StateBundle\Traits\MarkingInterface;
-use Survos\StateBundle\Traits\MarkingTrait;
 
 /**
  * The ciine.survos.com cast: the bundle's CastBase plus this hub's concerns.
@@ -17,14 +14,21 @@ use Survos\StateBundle\Traits\MarkingTrait;
  * Later: uploader (user id), votes, bookmarks.
  */
 #[ORM\Entity(repositoryClass: CastRepository::class)]
-#[ORM\Table(name: 'cast')]
-class Cast extends CastBase implements MarkingInterface
+#[ORM\Table(name: '`cast`')]
+class Cast extends CastBase
 {
-    use MarkingTrait;
+    #[ORM\Column(length: 32, nullable: true)]
+    public ?string $marking = null;
 
-    public function __construct(?string $code = null)
+    public function getMarking(): ?string
     {
-        parent::__construct($code);
-        $this->marking = CastWFDefinition::PLACE_UPLOADED;
+        return $this->marking;
+    }
+
+    public function setMarking(?string $marking, array $context = []): static
+    {
+        $this->marking = $marking;
+
+        return $this;
     }
 }

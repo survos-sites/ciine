@@ -12,7 +12,6 @@ use Symfony\Component\Workflow\Event\TransitionEvent;
 
 /**
  * Transition listeners for the cast-processing pipeline (see CastWFDefinition).
- * Drive it with e.g. `bin/console state:iterate Cast --transition=clean`.
  */
 final class CastWorkflow
 {

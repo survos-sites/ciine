@@ -1,11 +1,5 @@
 {
     "controllers": {
-        "@survos/state-bundle": {
-            "workflow": {
-                "enabled": true,
-                "fetch": "eager"
-            }
-        },
         "@survos/tabler-bundle": {
             "accordion": {
                 "enabled": true,
@@ -14,6 +8,28 @@
             "search": {
                 "enabled": true,
                 "fetch": "lazy"
+            },
+            "clipboard": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "closeable": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "tooltip": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "conditional-fields": {
+                "enabled": true,
+                "fetch": "lazy"
+            }
+        },
+        "@survos/workflow-extras-bundle": {
+            "workflow": {
+                "enabled": true,
+                "fetch": "eager"
             }
         },
         "@symfony/ux-turbo": {
